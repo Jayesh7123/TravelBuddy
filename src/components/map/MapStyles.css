@@ -1,0 +1,438 @@
+/* ============================================================
+   TravelBuddy AI — Interactive Connected Leaflet & Real Map Styles
+   ============================================================ */
+
+/* ── Main Connected Itinerary Map (Departure -> Landing -> Day Stops) ── */
+.main-itinerary-map-wrap {
+  position: relative;
+  border-radius: var(--radius-xl, 18px);
+  padding: 18px;
+  margin-bottom: 24px;
+  background: var(--bg-card, rgba(17, 24, 39, 0.7));
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  box-shadow: var(--shadow-md, 0 8px 30px rgba(0, 0, 0, 0.25));
+}
+
+.mim-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.mim-header h4 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 6px 0 2px 0;
+  color: var(--text-primary, #f8fafc);
+  letter-spacing: -0.01em;
+}
+
+.mim-header p {
+  font-size: 13px;
+  color: var(--text-muted, #94a3b8);
+  margin: 0;
+}
+
+.mim-controls-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mim-controls {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mim-toggle-btn {
+  font-size: 12px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary, #cbd5e1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mim-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.mim-toggle-btn.active {
+  background: linear-gradient(135deg, #2563EB, #0EA5E9);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+  font-weight: 600;
+}
+
+/* Leaflet Container */
+.mim-map-container {
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+/* Real Google Maps Embed Container */
+.real-google-map-wrap {
+  width: 100%;
+  height: 230px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.real-google-map-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* Legend Row */
+.mim-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12px;
+  color: var(--text-muted, #94a3b8);
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-line {
+  display: inline-block;
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.legend-line.flight-line {
+  background: #38BDF8;
+  border-top: 2px dashed #38BDF8;
+  height: 0;
+}
+
+.legend-line.itin-line {
+  background: #A855F7;
+  height: 3px;
+}
+
+/* ── Day-Wise Connected Route Map ── */
+.day-route-map-block {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.drm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.drm-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.drm-subtitle {
+  font-size: 11px;
+  color: var(--text-muted, #94a3b8);
+}
+
+.drm-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.drm-open-gmaps-btn {
+  font-size: 11.5px;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #2563EB, #0EA5E9);
+  color: #ffffff !important;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.drm-open-gmaps-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.5);
+  color: #ffffff !important;
+}
+
+/* Real Map Layer Switcher Pill Group */
+.drm-layer-controls {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.drm-layer-btn {
+  font-size: 11px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary, #cbd5e1);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.drm-layer-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.drm-layer-btn.active {
+  background: linear-gradient(135deg, #0EA5E9, #2563EB);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.4);
+  font-weight: 600;
+}
+
+.drm-google-ext-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--accent-cyan, #06B6D4);
+  background: rgba(6, 182, 212, 0.12);
+  margin-left: 2px;
+  margin-right: 2px;
+  transition: all 0.2s ease;
+}
+
+.drm-google-ext-btn:hover {
+  background: rgba(6, 182, 212, 0.25);
+  color: #38bdf8;
+  transform: scale(1.08);
+}
+
+.drm-map-container {
+  width: 100%;
+  height: 230px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 1;
+}
+
+/* Sequential Route Steps Bar */
+.drm-steps-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 11px;
+}
+
+.drm-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.drm-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.drm-step-badge.stop-1 { background: #F59E0B; }
+.drm-step-badge.stop-2 { background: #2563EB; }
+.drm-step-badge.stop-3 { background: #8B5CF6; }
+
+.drm-step-label {
+  color: var(--text-secondary, #cbd5e1);
+  font-weight: 500;
+}
+
+.drm-arrow {
+  color: var(--text-muted, #64748b);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* ── Custom Pins & Marker Elements ── */
+.custom-map-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.marker-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 255, 255, 0.95);
+  transition: transform 0.2s ease;
+  user-select: none;
+}
+
+.marker-pin:hover {
+  transform: scale(1.18);
+}
+
+.marker-pin.step-pin {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+/* ── Custom Leaflet Popups (Dark Glassmorphic) ── */
+.leaflet-popup-content-wrapper {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7) !important;
+  padding: 4px !important;
+}
+
+.leaflet-popup-tip {
+  background: #0f172a !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.map-popup-card {
+  padding: 6px 8px;
+  max-width: 230px;
+  font-family: inherit;
+}
+
+.map-popup-card strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 3px;
+}
+
+.map-popup-card p {
+  font-size: 11px;
+  color: #cbd5e1;
+  margin: 0 0 4px 0;
+  line-height: 1.35;
+}
+
+.map-popup-card span {
+  font-size: 10px;
+  color: #94a3b8;
+  display: block;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .mim-map-container,
+  .real-google-map-wrap {
+    height: 290px;
+  }
+  .mim-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mim-controls-stack {
+    align-items: flex-start;
+    width: 100%;
+  }
+  .mim-controls,
+  .drm-layer-controls {
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* Light theme overrides for Map containers */
+[data-theme="light"] .main-itinerary-map-wrap {
+  background: rgba(255, 255, 255, 0.90);
+  border-color: rgba(66, 133, 255, 0.22);
+}
+[data-theme="light"] .day-route-map-block {
+  background: rgba(248, 250, 252, 0.95);
+  border-color: rgba(66, 133, 255, 0.20);
+}
+[data-theme="light"] .mim-toggle-btn,
+[data-theme="light"] .drm-layer-controls {
+  background: rgba(66, 133, 255, 0.08);
+  border-color: rgba(66, 133, 255, 0.20);
+}
+[data-theme="light"] .mim-toggle-btn,
+[data-theme="light"] .drm-layer-btn {
+  color: #334155;
+}
+[data-theme="light"] .mim-toggle-btn.active,
+[data-theme="light"] .drm-layer-btn.active {
+  color: #FFFFFF;
+}
+[data-theme="light"] .mim-legend,
+[data-theme="light"] .drm-steps-bar {
+  background: rgba(66, 133, 255, 0.05);
+}

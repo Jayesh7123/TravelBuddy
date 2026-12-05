@@ -1,0 +1,112 @@
+/* DestinationCard.css */
+.dest-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+}
+.dest-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+  border-color: var(--card-border-hover);
+}
+
+.dest-img-wrap {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+}
+.dest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.dest-card:hover .dest-img {
+  transform: scale(1.05);
+}
+.dest-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8,13,26,0.75) 0%, transparent 60%);
+}
+
+.dest-like {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.dest-like:hover, .dest-like.active {
+  background: rgba(255,70,70,0.3);
+  color: #FF6B6B;
+  border-color: rgba(255,70,70,0.4);
+}
+.dest-like.active { color: #FF6B6B; }
+
+.dest-category {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+}
+
+.dest-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.dest-info {}
+.dest-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.dest-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.dest-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dest-rating, .dest-budget {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dest-rating { color: #F59E0B; }
+.dest-budget { color: var(--accent-cyan); }
+
+.dest-view-btn {
+  font-size: 13px;
+  padding: 8px 14px;
+  width: 100%;
+  margin-top: auto;
+}

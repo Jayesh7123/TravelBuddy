@@ -1,0 +1,437 @@
+/* Explore.css */
+.explore-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.explore-hero {
+  padding: 36px 32px;
+  background: linear-gradient(135deg, rgba(53, 214, 232, 0.10), rgba(66, 133, 255, 0.10));
+  border-color: rgba(53, 214, 232, 0.18);
+  text-align: center;
+  overflow: hidden;
+}
+
+.explore-hero-content {
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.explore-hero h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.explore-hero p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+.explore-search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.explore-search-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.explore-search-input {
+  width: 100%;
+  padding: 14px 20px 14px 46px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.explore-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.explore-search-input:focus {
+  border-color: var(--accent-cyan);
+  background: rgba(53, 214, 232, 0.07);
+  box-shadow: 0 0 0 3px rgba(53, 214, 232, 0.12);
+}
+
+/* NLP Semantic Search Bar & Prompts */
+.explore-nlp-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.nlp-pills-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-cyan);
+}
+
+.explore-nlp-pill {
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.explore-nlp-pill:hover {
+  background: rgba(53, 214, 232, 0.14);
+  color: var(--text-primary);
+  border-color: rgba(53, 214, 232, 0.4);
+}
+
+.nlp-matched-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(53, 214, 232, 0.12);
+  border: 1px solid rgba(53, 214, 232, 0.25);
+  color: #35D6E8;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.nlp-results-active-tag {
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.explore-review-btn {
+  padding: 8px 12px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.explore-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.category-tab {
+  padding: 7px 16px;
+  border-radius: 50px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+}
+
+.category-tab:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.category-tab.active {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet));
+  border-color: transparent;
+  color: white;
+}
+
+.sort-select {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: var(--glass-border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.sort-select:focus {
+  border-color: var(--accent-blue);
+}
+
+.sort-select option {
+  background-color: #0d1426 !important;
+  color: #f5f7ff !important;
+  padding: 8px 12px;
+}
+
+[data-theme="light"] .sort-select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.explore-results-info {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.explore-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.explore-empty h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.explore-empty p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .explore-hero {
+    padding: 24px 20px;
+  }
+
+  .explore-hero h1 {
+    font-size: 24px;
+  }
+}
+
+/* New explore grid cards */
+.explore-filter-row {
+  flex: 1 1 480px;
+  min-width: 0;
+  overflow: visible;
+  padding-bottom: 2px;
+}
+
+.explore-filter-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.explore-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.explore-card-img-wrap {
+  position: relative;
+  height: 170px;
+  overflow: hidden;
+}
+
+.explore-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.explore-card:hover .explore-card-img {
+  transform: scale(1.05);
+}
+
+.explore-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 13, 26, 0.6), transparent);
+}
+
+.explore-fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(8, 13, 26, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.explore-fav-btn.active,
+.explore-fav-btn:hover {
+  color: #FF5A5A;
+  background: rgba(255, 90, 90, 0.15);
+}
+
+.explore-type-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-size: 11px;
+}
+
+.explore-card-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.explore-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.explore-card-top > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.explore-card-name {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 2px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.explore-card-country {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.explore-card-cost {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.explore-card-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.explore-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.explore-plan-btn {
+  flex: 1;
+  font-size: 12px;
+  padding: 8px 10px;
+}
+
+.explore-map-btn {
+  font-size: 12px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.explore-results-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-filter-row {
+    flex-basis: 100%;
+  }
+
+  .explore-filter-controls {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .explore-filter-controls .sort-select {
+    width: 100%;
+  }
+}
+
+/* Country flag on explore cards (top-left so it never overlaps heart button) */
+.explore-flag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 20px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}

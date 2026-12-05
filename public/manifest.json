@@ -1,0 +1,17 @@
+{
+  "name": "TravelBuddy AI",
+  "short_name": "TravelBuddy",
+  "description": "Your Next Journey, Intelligently Planned.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080D1A",
+  "theme_color": "#4285FF",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

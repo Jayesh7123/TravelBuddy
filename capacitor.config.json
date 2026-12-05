@@ -1,0 +1,12 @@
+{
+  "appId": "com.travelbuddy.ai",
+  "appName": "TravelBuddy AI",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#080D1A",
+    "allowMixedContent": true
+  }
+}
